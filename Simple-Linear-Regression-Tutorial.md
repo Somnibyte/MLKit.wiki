@@ -4,6 +4,15 @@ The SimpleLinearRegression class allows you to utilize only 1 feature and 1 outp
 
 ⚠️  All of your data (features, observations, etc...) must be floating point values. You can utilize the MLDataManager class's [convertMyDataToFloat](https://github.com/Somnibyte/MLKit/blob/master/MLKit/DataManager.swift) method.
 
+### Our Dataset for this tutorial
+|X |Y |
+|:-:|:-:|
+| 0 | 1 |
+| 1 | 3 |
+| 2 | 7 |
+| 3 | 13 |
+| 4 | 21 |
+
 ###Simple Linear Regression Example:
 Suppose you have the following feature dataset and observation below:
 
