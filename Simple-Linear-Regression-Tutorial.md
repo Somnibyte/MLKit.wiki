@@ -13,6 +13,9 @@ The SimpleLinearRegression class allows you to utilize only 1 feature and 1 outp
 | 3 | 13 |
 | 4 | 21 |
 
+- X is our feature set
+- Y is our output/observation 
+
 ###Simple Linear Regression Example:
 Suppose you have the following feature dataset and observation below:
 
