@@ -47,7 +47,7 @@ let weights = try! model.train(dataset, output: output, step_size: 0.05, toleran
 
 The cost function/RSS(Residual Sum of Squares) can be obtained by calling the RSS method like so:
 
-- Note that before you can obtain your cost function result you must have already fit/trained your model. 
+⚠️  Note that before you can obtain your cost function result you must have already fit/trained your model. 
 
 ```
 let model = SimpleLinearRegression()
