@@ -27,7 +27,7 @@ Now that we have this established let us setup our model. To do this you simply 
 
 ```
 let model = SimpleLinearRegression()
-let weights = model.train(dataset, output: output) // You will get a slope of 5.0, and an intercept of -1.0. 
+let weights = model.train(dataset, output: output) // (This is a tuple) You will get a slope of 5.0, and an intercept of -1.0. 
 ```
 
 It's as simple as that. Note that the example above is utilizing a closed-form solution and not optimizing the solution via gradient descent. Below is an example using gradient descent (note we will use the same dataset to stay consistent).
@@ -40,7 +40,7 @@ First we instantiate the SimpleLinearRegression and then, like before, we pass i
 
 ```
 let model = SimpleLinearRegression()
-let weights = try! model.train(dataset, output: output, step_size: 0.05, tolerance: 0.01) // You will get a slope of 4.99797, and an intercept of -0.994207. 
+let weights = try! model.train(dataset, output: output, step_size: 0.05, tolerance: 0.01) // (This is a tuple) You will get a slope of 4.99797, and an intercept of -0.994207. 
 ```
 
 ### How to obtain your cost function value (RSS)
@@ -51,7 +51,7 @@ The cost function/RSS(Residual Sum of Squares) can be obtained by calling the RS
 
 ```
 let model = SimpleLinearRegression()
-let weights = try! model.train(dataset, output: output, step_size: 0.05, tolerance: 0.01) // You will get a slope of 4.99797, and an intercept of -0.994207. 
+let weights = try! model.train(dataset, output: output, step_size: 0.05, tolerance: 0.01) // (This is a tuple)  You will get a slope of 4.99797, and an intercept of -0.994207. 
 
 // Now that we have trained our model we can obtain the cost function result/RSS value
 let rss = model.RSS(dataset, output: output, slope: weights.0, intercept: weights.1) // Turns out to be 14.0001
