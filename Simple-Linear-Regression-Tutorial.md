@@ -36,7 +36,7 @@ It's as simple as that. Note that the example above is utilizing a closed-form s
 
 Now instead of passing in two parameters you will now need to specify both a **step size** and a **tolerance** value. Tolerance being our convergence criteria and step size being the amount of steps we take on the function of our model until we reach the optimum solution. 
 
-First we instantiate the SimpleLinearRegression and then, like before, we pass in our feature (dataset variable) and our target/observation (target variable) along with our desired step size and tolerance values. 
+First we instantiate the SimpleLinearRegression class and then, like before, we pass in our feature (dataset variable) and our target/observation (target variable) along with our desired step size and tolerance values. 
 
 ```
 let model = SimpleLinearRegression()
