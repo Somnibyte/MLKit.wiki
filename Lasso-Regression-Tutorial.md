@@ -62,3 +62,22 @@ let weights = try! lassoModel.train([feature1, feature2], output: output_data, i
 ```
 
 Your new weights are available in the `weights` variable above. 
+
+
+## Evaluating the Cost of our Model 
+
+The method used to evaluate the cost of our model will be the residual sum of squares (RSS) equation. In order to view the RSS of your current model (after it has been trained) simply call the `rss` method. 
+
+```
+let rss = try! lassoModel.RSS([training_data, training_data_2], observation: output_data)
+```
+
+## Making Predictions 
+
+In order to create a prediction we simply call the `predict` method passing in our input values (features) and our weights (the weights we obtained after training our model). 
+
+```
+let quickPrediction = lassoModel.predict([Float(1.0), Float(1180.0), Float(1.0)], yourWeights: weights.elements)
+```
+
+You can now access the estimated predicted price of a house (in our example) via the `quickPrediction` constant. Note that the last index of the input array is the intercept. This is always set to 1.0.  
