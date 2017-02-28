@@ -38,6 +38,13 @@ let training_data = training_data_string.map { Float($0)! }
 let training_data_2 = training_data_2_string.map { Float($0)! }
 ``` 
 
+## Define Your Observation/Output
+
+```
+// Output
+let output_as_string = data.columns["price"]!
+let output_data = output_as_string.map { Float($0)! }
+```
 
 ## Training Our Model 
 
