@@ -1,3 +1,5 @@
+⚠️️ MLKit,currently, only allows for 1 hidden layer.
+
 ## Step 1: Initialize a NeuralNet Object 
 
 For this example we will be creating 2 neurons for our input layer, and 1 neuron for our output layer. The bias is created automatically.
@@ -128,4 +130,3 @@ REAL OUTPUT: 1.0
 ERROR: 0.0 	
 ------------------------------------
 ```
-
