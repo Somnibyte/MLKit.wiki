@@ -5,11 +5,13 @@ What's included in the framework so far:
 - Linear Regression
 - Polynomial Regression
 - Ridge Regression
-- Lasso Regression 
+- Lasso Regression
+- Genetic Algorithm 
+- K-Means Clustering 
+- Neural Network
 
 Topics to be included soon: 
 - Classification 
-- Neural Networks
 - Recommendation Systems 
 
 
