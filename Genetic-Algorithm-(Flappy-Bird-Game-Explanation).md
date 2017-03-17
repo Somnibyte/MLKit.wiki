@@ -40,7 +40,7 @@ var generation1: [FlappyGenome] = []
 
 for _ in 1...20 {
     let brain = NeuralNet()
-    brain.initializeNet(numberOfInputNeurons: 3, numberOfHiddenLayers: 1, numberOfNeuronsInHiddenLayer: 4,   numberOfOutputNeurons: 1)
+    brain.initializeNet(numberOfInputNeurons: 4, numberOfHiddenLayers: 1, numberOfNeuronsInHiddenLayer: 4,   numberOfOutputNeurons: 1)
     
     brain.activationFuncType = .SIGLOG
 
@@ -53,7 +53,7 @@ for _ in 1...20 {
 
 ```
 
-Here we are using the `NeuralNet` class provided by the framework. Each "brain" has 3 neurons for the input layer, 1 hidden layer with 4 neurons, and an output layer with 1 neuron. The activation function for the input layer and the hidden layers is using `SIGLOG` (sigmoid function) and the same goes for the output layer. 
+Here we are using the `NeuralNet` class provided by the framework. Each "brain" has 4 neurons for the input layer, 1 hidden layer with 4 neurons, and an output layer with 1 neuron. The activation function for the input layer and the hidden layers is using `SIGLOG` (sigmoid function) and the same goes for the output layer. 
 
 Note that the `GameScene.swift` file contains the main game logic. There is an attribute in the `GameScene` class called `flappyBirdGenerationContainer`. This attribute holds a list of `FlappyGenome` objects. Coming back to `GameViewController.swift` on line `89` we set the `flappyBirdGenerationContainer` attribute of the `GameScene` class to be equal to our newly generated population that was generated and stored within the `generation1` variable (code above). 
 
@@ -242,7 +242,8 @@ We then increment the our generation counter `generationCounter` and set the cur
 `update method`
 
 ```
-override func update(_ currentTime: TimeInterval) {
+
+    override func update(_ currentTime: TimeInterval) {
 
         checkIfOutOfBounds(bird.position.y)
 
@@ -262,6 +263,10 @@ override func update(_ currentTime: TimeInterval) {
 
             // Distance between next pipe and bird
             let distanceOfNextPipe = abs(pipes.children[currentPipe].position.x - bird.position.x)
+
+            let distanceFromBottomPipe = abs(pipes.children[currentPipe].children[1].position.y - bird.position.y)
+
+            let normalizedDistanceFromBottomPipe = (distanceFromBottomPipe - 5)/(708 - 5)
 
             let normalizedDistanceOfNextPipe = (distanceOfNextPipe - 3)/(725-3)
 
@@ -284,7 +289,7 @@ override func update(_ currentTime: TimeInterval) {
 
 
             // Decision AI makes
-            let decision = (currentBird?.brain?.forward(input: [Float(1), Float(normalizedDistanceOfNextPipe), Float(normalizedPosToGap), Float(birdYPos)]))!
+            let decision = (currentBird?.brain?.forward(input: [Float(1), Float(normalizedDistanceOfNextPipe), Float(normalizedPosToGap), Float(birdYPos), Float(normalizedDistanceFromBottomPipe)]))!
 
             print("FLAPPY BIRD DECISION: \(decision)")
 
@@ -319,8 +324,22 @@ override func update(_ currentTime: TimeInterval) {
 Now comes the fun part. The `update` method contain the main game logic. On line `399` I used the method `checkIfOutOfBounds` to check whether the bird goes too high or not. The original game had a bug where if you jumped a lot you could essentially go over the pipes and so I made a way to stop this from happening. On line `406` I check whether there are any pipes visible within the view itself. On line `410` I check for the closest pipe. This helps with identifying the distance between the bird and the pipe that is directly in from to the bird. The `closestPipe` method on line `382` handles this particular situation. Now let's discuss the Neural Network part:
 
 ```
+          // If the pipes are now visible...
+        if pipes.children.count > 0 {
+
+            // Check to see if the pipe in front has gone behind the bird
+            // if so, make the new pipe in front of the bird the target pipe
+            if pipes.children[currentPipe].position.x < bird.position.x {
+
+                currentPipe = closestPipe(pipes: pipes.children)
+            }
+
             // Distance between next pipe and bird
             let distanceOfNextPipe = abs(pipes.children[currentPipe].position.x - bird.position.x)
+
+            let distanceFromBottomPipe = abs(pipes.children[currentPipe].children[1].position.y - bird.position.y)
+
+            let normalizedDistanceFromBottomPipe = (distanceFromBottomPipe - 5)/(708 - 5)
 
             let normalizedDistanceOfNextPipe = (distanceOfNextPipe - 3)/(725-3)
 
@@ -343,11 +362,11 @@ Now comes the fun part. The `update` method contain the main game logic. On line
 
 
             // Decision AI makes
-            let decision = (currentBird?.brain?.forward(input: [Float(1), Float(normalizedDistanceOfNextPipe), Float(normalizedPosToGap), Float(birdYPos)]))!
+            let decision = (currentBird?.brain?.forward(input: [Float(1), Float(normalizedDistanceOfNextPipe), Float(normalizedPosToGap), Float(birdYPos), Float(normalizedDistanceFromBottomPipe)]))!
 
             print("FLAPPY BIRD DECISION: \(decision)")
 
-            // 0.9c5 was arbitrary, tweaking is recommended
+            // 0.95 was arbitrary, tweaking is recommended
             if  decision[0] >= Float(0.95) {
 
                 if moving.speed > 0 {
@@ -362,21 +381,14 @@ Now comes the fun part. The `update` method contain the main game logic. On line
             }
         }
 
-        if canRestart {
-
-            // If the game ends...
-            // record the current flappy birds fitness...
-            // then bring in the next flappy bird
-
-            self.resetScene()
-        }
+...
 ```
 
-Recall that a `FlappyGenome` struct has the attribute `brain` which represents a `NueralNet` object. Each `FlappyGenome` has a neural network that has 3 input layer neurons, 1 hidden layer with 4 neurons and an output layer with 1 neuron. The 3 inputs that we are going to take to evaluate whether or not a bird jumps includes **the distance between the bird and the pipe directly in front of the bird**, ** the birds Y position **, and ** the distance between the bird and the gap between the pipes **. Note that these values have also been normalized. Here is how the bird makes a decision:
+Recall that a `FlappyGenome` struct has the attribute `brain` which represents a `NueralNet` object. Each `FlappyGenome` has a neural network that has 4 input layer neurons, 1 hidden layer with 4 neurons and an output layer with 1 neuron. The 4 inputs that we are going to take to evaluate whether or not a bird jumps includes **the distance between the bird and the pipe directly in front of the bird**, **the distance from the bottom pipe**, ** the birds Y position **, and ** the distance between the bird and the gap between the pipes **. Note that these values have also been normalized. Here is how the bird makes a decision:
 
 
 ```
-            let decision = (currentBird?.brain?.forward(input: [Float(1), Float(normalizedDistanceOfNextPipe), Float(normalizedPosToGap), Float(birdYPos)]))!
+            let decision = (currentBird?.brain?.forward(input: [Float(1), Float(normalizedDistanceOfNextPipe), Float(normalizedPosToGap), Float(birdYPos), Float(normalizedDistanceFromBottomPipe)]))!
 ```
 
 The `NeuralNet` class has a method `forward` which simply takes in inputs and passes them through the network once ,using the activation function you specify, and produces an output. The first parameter represents the bias value (which should always be **1**), the second parameter is the normalized value for the distance between the bird and the pipe directly in front of it, the third parameter represented the normalized value for the distance between the bird and the gap in between the closest pipes, and the last parameter is the normalized value for the birds Y position. 
