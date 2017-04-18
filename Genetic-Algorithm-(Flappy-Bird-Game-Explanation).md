@@ -1,3 +1,5 @@
+⚠️ This documentation will be revised with a new update. 
+
 MLKit provides an example project where you can observe a Flappy Bird Game, repeatedly, running on it's own. This is done through the use of genetic algorithms and a neural network. Below you'll see a step by step explanation of how the game was constructed.
 
 **Disclaimer**: I did not build the game, rather I used MLKit on top of what has already been [built](https://github.com/fullstackio/FlappySwift).
